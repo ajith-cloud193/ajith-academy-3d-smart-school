@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AJITH ACADEMY | Smart School</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:Poppins,sans-serif;
+ background:#061b32;
+ color:white;
+ overflow-x:hidden;
+}
+nav{
+ height:78px;padding:0 7%;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ background:#071629;
+ position:sticky;top:0;z-index:10;
+ border-bottom:1px solid #ffffff18;
+}
+.logo{font-size:25px;font-weight:800}
+.logo span{color:#35e68c}
+nav a{color:white;text-decoration:none;margin:0 15px;font-size:14px}
+nav a:hover{color:#35e68c}
+.admission{
+ background:#35e68c;color:#06243a;
+ padding:12px 22px;border-radius:30px;
+ font-weight:700;text-decoration:none;
+}
+.hero{
+ min-height:calc(100vh - 78px);
+ display:grid;grid-template-columns:1fr 1.1fr;
+ align-items:center;padding:55px 7%;
+ background:radial-gradient(ellipse at 75% 50%,#075276,#061b32 65%);
+}
+.tag{
+ display:inline-block;color:#39ed9a;
+ border:1px solid #39ed9a;
+ padding:9px 18px;border-radius:30px;
+ font-size:12px;letter-spacing:1px;
+ margin-bottom:25px;
+}
+h1{font-size:clamp(42px,5.5vw,76px);line-height:1.12;font-weight:800}
+h1 span{color:#35e68c}
+.description{color:#c3d5e2;line-height:1.9;margin:25px 0;max-width:490px}
+.buttons{display:flex;gap:15px;flex-wrap:wrap}
+.btn{
+ display:inline-block;padding:14px 24px;border-radius:30px;
+ text-decoration:none;font-weight:600;
+}
+.primary{background:#35e68c;color:#06243a}
+.secondary{border:1px solid white;color:white}
+.stats{display:flex;gap:45px;margin-top:45px}
+.stats strong{display:block;color:#35e68c;font-size:28px}
+.stats small{font-size:11px;color:#c6d5df}
+.scene-wrap{height:520px;position:relative}
+#scene{width:100%;height:100%;display:block;cursor:grab}
+.hint{
+ position:absolute;bottom:8px;left:0;right:0;
+ text-align:center;color:#b8d4df;font-size:11px;
+}
+section{padding:90px 7%;text-align:center}
+section h2{font-size:38px;margin-bottom:15px}
+section h2 span{color:#35e68c}
+.section-text{color:#b7cbd8;max-width:650px;margin:auto;line-height:1.8}
+.cards{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:22px;margin-top:45px;text-align:left
+}
+.card{
+ background:#102d47;padding:30px;border-radius:18px;
+ border:1px solid #ffffff16;
+}
+.card h3{color:#35e68c;margin:12px 0}
+.card p{color:#c3d5e2;line-height:1.7;font-size:14px}
+.icon{font-size:35px}
+footer{padding:30px;text-align:center;background:#041324;color:#9db4c5}
+@media(max-width:850px){
+ nav{padding:0 4%}
+ nav a{margin:0 5px;font-size:12px}
+ .admission{display:none}
+ .hero{grid-template-columns:1fr;padding:55px 6%}
+ .scene-wrap{height:380px}
+ .cards{grid-template-columns:1fr}
+ .stats{gap:25px}
+}
+</style>
+<link rel="stylesheet" href="static/css/style.css">
+</head>
+
+<body>
+
+<nav>
+ <div class="logo">AJITH <span>ACADEMY</span></div>
+ <div>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#facilities">Facilities</a>
+  <a href="#campus">Campus</a>
+ </div>
+ <a class="admission" href="#contact">Admissions ↗</a>
+</nav>
+
+<div class="hero" id="home">
+ <div>
+  <div class="tag">✦ THE FUTURE OF LEARNING</div>
+  <h1>Inspiring<br>Excellence,<br><span>Building Tomorrow.</span></h1>
+  <p class="description">
+   Welcome to AJITH SMART SCHOOL. Discover a world of creativity,
+   knowledge and innovation in an inspiring learning environment
+   built for tomorrow's leaders.
+  </p>
+  <div class="buttons">
+   <a href="#campus" class="btn primary">Explore Campus ↗</a>
+   <a href="#about" class="btn secondary">Discover More</a>
+  </div>
+  <div class="stats">
+   <div><strong>01</strong><small>WORLD CLASS</small></div>
+   <div><strong>02</strong><small>INNOVATION</small></div>
+   <div><strong>03</strong><small>BRIGHT FUTURES</small></div>
+  </div>
+ </div>
+
+ <div class="scene-wrap">
+  <canvas id="scene"></canvas>
+  <div class="hint">✦ DRAG TO ROTATE 3D SCHOOL</div>
+ </div>
+</div>
+
+<section id="about">
+ <h2>Welcome to <span>AJITH ACADEMY</span></h2>
+ <p class="section-text">
+  We believe every student has the power to achieve greatness.
+  Our school inspires curiosity, creativity and confidence.
+ </p>
+</section>
+
+<section id="facilities">
+ <h2>Our <span>Facilities</span></h2>
+ <p class="section-text">A modern environment designed for learning and growth.</p>
+ <div class="cards">
+  <div class="card"><div class="icon">📚</div><h3>Smart Classrooms</h3><p>Modern learning spaces with interactive education.</p></div>
+  <div class="card"><div class="icon">🔬</div><h3>Science Labs</h3><p>Discover, experiment and explore new ideas.</p></div>
+  <div class="card"><div class="icon">⚽</div><h3>Sports Campus</h3><p>Encouraging fitness, teamwork and confidence.</p></div>
+ </div>
+</section>
+
+<section id="campus">
+ <h2>Explore Our <span>Campus</span></h2>
+ <p class="section-text">A beautiful campus where imagination meets opportunity.</p>
+ <div class="playground-3d">
+    <div class="playground-sun">☀️</div>
+    <div class="playground-cloud">☁️</div>
+    <div class="playground-ground">
+        <div class="playground-tree">🌳</div>
+        <div class="playground-child">🏃</div>
+        <div class="playground-child child-two">🏃🏻‍♀️</div>
+        <div class="playground-child child-three">🤸🏻</div>
+        <div class="playground-ball">⚽</div>
+        <div class="playground-slide">🛝</div>
+        <div class="playground-swing">🎠</div>
+        <div class="playground-tree">🌳</div>
+    </div>
+</div>
+</section>
+
+<section id="contact">
+ <h2>Start Your <span>Journey With Us</span></h2>
+ <p class="section-text">Admissions are open. Build a brighter future with AJITH ACADEMY.</p>
+ <br>
+ <a href="mailto:admissions@example.com" class="btn primary">Contact Admissions ↗</a>
+</section>
+
+<footer>© 2026 AJITH ACADEMY. All Rights Reserved.</footer>
+
+<script type="module">
+
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const canvas=document.getElementById('scene');
+const scene=new THREE.Scene();
+scene.background=null;
+
+const camera=new THREE.PerspectiveCamera(35,1,0.1,100);
+camera.position.set(7,6,15);
+camera.lookAt(0,2,0);
+
+const renderer=new THREE.WebGLRenderer({
+ canvas,alpha:true,antialias:true
+});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+
+scene.add(new THREE.AmbientLight(0xffffff,1.8));
+
+const light=new THREE.DirectionalLight(0xffffff,3);
+light.position.set(5,10,7);
+light.castShadow=true;
+scene.add(light);
+
+const school=new THREE.Group();
+scene.add(school);
+
+function box(w,h,d,color,x,y,z){
+ const mesh=new THREE.Mesh(
+  new THREE.BoxGeometry(w,h,d),
+  new THREE.MeshStandardMaterial({color,roughness:.7})
+ );
+ mesh.position.set(x,y,z);
+ mesh.castShadow=true;
+ mesh.receiveShadow=true;
+ school.add(mesh);
+ return mesh;
+}
+
+// Campus base
+box(10,.35,7,0x36d879,0,.0,0);
+box(9.7,.12,6.7,0xf2e7ce,0,.23,0);
+
+// Main school building
+box(6,3.4,3.2,0xc72c2c,0,2,0);
+box(2.2,4.4,3.3,0xd52f2f,0,2.5,0);
+
+// Roofs
+box(6.3,.25,3.5,0x25283a,0,3.85,0);
+box(2.5,.25,3.5,0x25283a,0,4.75,0);
+
+// Tower roof
+const roof=new THREE.Mesh(
+ new THREE.ConeGeometry(1.65,.9,4),
+ new THREE.MeshStandardMaterial({color:0x333044})
+);
+roof.position.set(0,5.3,0);
+roof.rotation.y=Math.PI/4;
+school.add(roof);
+
+// Clock
+const clock=new THREE.Mesh(
+ new THREE.CylinderGeometry(.32,.32,.12,32),
+ new THREE.MeshStandardMaterial({color:0xf5e5bd})
+);
+clock.rotation.x=Math.PI/2;
+clock.position.set(0,5.25,1.65);
+school.add(clock);
+
+// Windows
+for(let x=-2.4;x<=2.41;x+=.8){
+ for(let y=1.4;y<=3.05;y+=1.15){
+  if(Math.abs(x)<.5 && y<2.2)continue;
+  box(.48,.65,.09,0x1e3448,x,y,1.66);
+  box(.36,.52,.04,0x8ed9e8,x,y,1.72);
+  box(.04,.55,.03,0xffffff,x,y,1.75);
+  box(.38,.04,.03,0xffffff,x,y,1.75);
+ }
+}
+
+// Central entrance
+box(1.25,1.7,.15,0xf4e3c5,0,.95,1.72);
+box(.85,1.25,.12,0x754323,0,.85,1.83);
+box(1.7,.2,.35,0xf5e6cf,0,1.9,1.85);
+
+// Steps
+for(let i=0;i<4;i++){
+ box(1.9+i*.45,.16,.45,0xf5e8d2,0,.35-i*.01,2.05+i*.4);
+}
+
+// Trees
+function tree(x,z){
+ const trunk=new THREE.Mesh(
+  new THREE.CylinderGeometry(.12,.16,.65,8),
+  new THREE.MeshStandardMaterial({color:0x80502c})
+ );
+ trunk.position.set(x,.65,z);
+ school.add(trunk);
+ const leaves=new THREE.Mesh(
+  new THREE.SphereGeometry(.55,16,12),
+  new THREE.MeshStandardMaterial({color:0x20c96c})
+ );
+ leaves.position.set(x,1.35,z);
+ leaves.castShadow=true;
+ school.add(leaves);
+}
+tree(-4,1.8);
+tree(4,1.8);
+tree(-3.8,-2);
+tree(3.8,-2);
+// SCHOOL ENTRANCE ROAD
+// ===== AJITH ACADEMY CAMPUS BOUNDARY WALL =====
+
+// Left and right compound walls
+box(.22, 1.8, 11, 0xe8e2d0, -5.5, .9, 0);
+box(.22, 1.8, 11, 0xe8e2d0, 5.5, .9, 0);
+
+// Back compound wall
+box(11, 1.8, .22, 0xe8e2d0, 0, .9, -5.5);
+
+// Front compound wall - entrance gap left open
+box(3.1, 1.8, .22, 0xe8e2d0, -4, .9, 4.5);
+box(3.1, 1.8, .22, 0xe8e2d0, 4, .9, 4.5);
+
+// ===== SWIMMING POOL =====
+box(3.2, .25, 2.2, 0xffffff, -3.1, .05, -3.5);
+box(2.9, .12, 1.9, 0x00aaff, -3.1, .2, -3.5);
+
+// Poolside border
+box(3.5, .12, .18, 0xffffff, -3.1, .25, -4.6);
+box(3.5, .12, .18, 0xffffff, -3.1, .25, -2.4);
+
+// ===== PLAYGROUND =====
+box(3.5, .12, 2.8, 0x36b84a, 3.1, -.05, -3.5);
+
+// Football goal posts
+box(.12, 1.1, .12, 0xffffff, 1.8, .55, -3.5);
+box(.12, 1.1, .12, 0xffffff, 4.4, .55, -3.5);
+box(2.7, .12, .12, 0xffffff, 3.1, 1.1, -3.5);
+
+// ===== PLAYING STUDENTS =====
+function addCampusStudent(x, z, shirtColor) {
+    const student = new THREE.Group();
+
+    const body = new THREE.Mesh(
+        new THREE.CylinderGeometry(.13, .17, .55, 12),
+        new THREE.MeshStandardMaterial({color: shirtColor})
+    );
+    body.position.y = .48;
+    student.add(body);
+
+    const head = new THREE.Mesh(
+        new THREE.SphereGeometry(.16, 16, 16),
+        new THREE.MeshStandardMaterial({color: 0xffcc99})
+    );
+    head.position.y = .88;
+    student.add(head);
+
+    student.position.set(x, 0, z);
+    school.add(student);
+}
+
+addCampusStudent(2.5, -3, 0xff3333);
+addCampusStudent(3.5, -4, 0xffff00);
+addCampusStudent(4, -3, 0x3399ff);
+addCampusStudent(-2.5, -3.5, 0xff66aa);
+box(3, 0.08, 9, 0x555b66, 0, -0.13, 6.5);
+/* ===== AJITH ACADEMY GRAND ENTRANCE SCENE ===== */
+
+// Entrance gate
+box(.22, 1.8, .22, 0xffffff, -2.25, .9, 4.1);
+box(.22, 1.8, .22, 0xffffff, 2.25, .9, 4.1);
+box(4.7, .22, .25, 0x20c96c, 0, 1.85, 4.1);
+
+// Gate name board
+box(2.7, .48, .12, 0x123b55, 0, 2.15, 4.1);
+// AJITH ACADEMY ENTRANCE NAME BOARD
+const signCanvas = document.createElement("canvas");
+signCanvas.width = 1024;
+signCanvas.height = 256;
+
+const signCtx = signCanvas.getContext("2d");
+
+// Transparent background
+signCtx.clearRect(0, 0, 1024, 256);
+
+// School name
+signCtx.font = "bold 112px Arial";
+signCtx.textAlign = "center";
+signCtx.textBaseline = "middle";
+
+signCtx.shadowColor = "#20ff80";
+signCtx.shadowBlur = 22;
+
+signCtx.fillStyle = "#ffffff";
+signCtx.fillText("AJITH", 270, 115);
+
+signCtx.fillStyle = "#20ff6b";
+signCtx.fillText("ACADEMY", 770, 115);
+
+// Subtitle
+signCtx.shadowBlur = 0;
+signCtx.font = "bold 35px Arial";
+signCtx.fillStyle = "#ffffff";
+signCtx.fillText("AJITH ACADEMY", 512, 145);
+signCtx.fillText("SMART SCHOOL", 512, 210);
+
+const signTexture = new THREE.CanvasTexture(signCanvas);
+signTexture.colorSpace = THREE.SRGBColorSpace;
+
+const signBoard = new THREE.Mesh(
+  new THREE.PlaneGeometry(2.6, .45),
+  new THREE.MeshBasicMaterial({
+    map: signTexture,
+    transparent: true,
+    side: THREE.DoubleSide
+  })
+);
+
+signBoard.position.set(0, 2.15, 4.18);
+school.add(signBoard);
+// Road markings
+for(let i=0; i<7; i++){
+  box(.12, .025, .65, 0xffffff, 0, -.075, 3.2+i*1.15);
+}
+
+// Helper: create school vehicles
+const schoolVehicles = [];
+
+function makeVehicle(x,z,color,isBus=false){
+  const v = new THREE.Group();
+
+  const body = new THREE.Mesh(
+    new THREE.BoxGeometry(isBus?1.5:.95,.55,isBus?2.7:1.65),
+    new THREE.MeshStandardMaterial({color,roughness:.65})
+  );
+  body.position.y=.48;
+  v.add(body);
+
+  const cabin = new THREE.Mesh(
+    new THREE.BoxGeometry(isBus?1.35:.85,.55,isBus?1.35:.85),
+    new THREE.MeshStandardMaterial({color:0x9deaff,metalness:.15,roughness:.2})
+  );
+  cabin.position.set(0,.95,-.15);
+  v.add(cabin);
+
+  const wheels=[];
+  for(const wx of [-.52,.52]){
+    for(const wz of [-.85,.85]){
+      const wheel = new THREE.Mesh(
+        new THREE.CylinderGeometry(.22,.22,.13,20),
+        new THREE.MeshStandardMaterial({color:0x171717})
+      );
+      wheel.rotation.z=Math.PI/2;
+      wheel.position.set(wx,.25,wz);
+      v.add(wheel);
+      wheels.push(wheel);
+    }
+  }
+
+  v.position.set(x,0,z);
+  school.add(v);
+  schoolVehicles.push(...wheels);
+}
+
+// School bus and parents' cars
+makeVehicle(-4.1,6.3,0xffc400,true);
+makeVehicle(3.6,6.1,0xe53935,false);
+makeVehicle(4.8,8.3,0xffffff,false);
+
+// Helper: create students
+const studentLegs=[];
+
+function makeStudent(x,z,shirtColor){
+  const person=new THREE.Group();
+
+  const body=new THREE.Mesh(
+    new THREE.CylinderGeometry(.13,.18,.48,12),
+    new THREE.MeshStandardMaterial({color:shirtColor})
+  );
+  body.position.y=.65;
+  person.add(body);
+
+  const head=new THREE.Mesh(
+    new THREE.SphereGeometry(.17,16,16),
+    new THREE.MeshStandardMaterial({color:0xffc18c})
+  );
+  head.position.y=1.02;
+  person.add(head);
+
+  for(const side of [-1,1]){
+    const leg=new THREE.Mesh(
+      new THREE.CylinderGeometry(.055,.065,.42,10),
+      new THREE.MeshStandardMaterial({color:0x263b68})
+    );
+    leg.position.set(side*.09,.22,0);
+    person.add(leg);
+    studentLegs.push(leg);
+  }
+
+  person.position.set(x,0,z);
+  school.add(person);
+}
+
+makeStudent(-2.8,3.1,0xff5252);
+makeStudent(-3.5,4.4,0x2979ff);
+makeStudent(2.9,3.4,0xffca28);
+makeStudent(3.5,4.8,0x9c27b0);
+makeStudent(-5.2,3.8,0x00bfa5);
+
+// Garden flowers
+function makeFlower(x,z,color){
+  const stem=new THREE.Mesh(
+    new THREE.CylinderGeometry(.025,.035,.38,8),
+    new THREE.MeshStandardMaterial({color:0x168b38})
+  );
+  stem.position.set(x,.19,z);
+  school.add(stem);
+
+  const flower=new THREE.Mesh(
+    new THREE.SphereGeometry(.13,12,12),
+    new THREE.MeshStandardMaterial({color})
+  );
+  flower.position.set(x,.42,z);
+  school.add(flower);
+}
+
+for(let i=0;i<9;i++){
+  makeFlower(-5.5+i*.3,2.4,[0xff4081,0xffff00,0xffffff][i%3]);
+  makeFlower(3.8+i*.3,2.4,[0xff4081,0xffff00,0xffffff][i%3]);
+}
+
+// Garden benches
+function makeBench(x,z){
+  box(1,.12,.35,0x8d5524,x,.48,z);
+  box(.12,.55,.12,0x654321,x-.38,.25,z);
+  box(.12,.55,.12,0x654321,x+.38,.25,z);
+  box(1,.12,.12,0x8d5524,x,.72,z-.12);
+}
+makeBench(-5.1,1.4);
+makeBench(5.1,1.4);
+
+// Entrance garden lamps
+function makeLamp(x,z){
+  const pole=new THREE.Mesh(
+    new THREE.CylinderGeometry(.045,.06,1.8,10),
+    new THREE.MeshStandardMaterial({color:0x333333})
+  );
+  pole.position.set(x,.9,z);
+  school.add(pole);
+
+  const bulb=new THREE.Mesh(
+    new THREE.SphereGeometry(.18,12,12),
+    new THREE.MeshStandardMaterial({
+      color:0xffe082,
+      emissive:0xffb300,
+      emissiveIntensity:1
+    })
+  );
+  bulb.position.set(x,1.85,z);
+  school.add(bulb);
+}
+makeLamp(-2.8,5);
+makeLamp(2.8,5);
+
+// Animate vehicle wheels
+// Add this inside the existing animate() function:
+// schoolVehicles.forEach(wheel => wheel.rotation.x += .04);
+// Ground lights
+const floor=new THREE.Mesh(
+ new THREE.PlaneGeometry(200,200),
+ new THREE.MeshStandardMaterial({color:0x071c32})
+);
+floor.rotation.x=-Math.PI/2;
+floor.position.y=-.22;
+scene.add(floor);
+
+let dragging=false,lastX=0;
+canvas.addEventListener('pointerdown',e=>{
+ dragging=true;lastX=e.clientX;
+});
+window.addEventListener('pointerup',()=>dragging=false);
+window.addEventListener('pointermove',e=>{
+ if(!dragging)return;
+ school.rotation.y+=(e.clientX-lastX)*.008;
+ lastX=e.clientX;
+});
+
+function resize(){
+ const w=canvas.clientWidth;
+ const h=canvas.clientHeight;
+ camera.aspect=w/h;
+ camera.updateProjectionMatrix();
+ renderer.setSize(w,h,false);
+}
+window.addEventListener('resize',resize);
+resize();
+
+function animate(){
+ requestAnimationFrame(animate);
+ if(!dragging)school.rotation.y+=.0002;
+ renderer.render(scene,camera);
+}
+animate();
+
+</script>
+<!-- SLIDE 2: ABOUT AJITH ACADEMY -->
+<section id="about" class="about-3d">
+
+    <div class="about-content">
+        <span class="about-tag">DISCOVER OUR WORLD</span>
+
+        <h1>
+            More Than A School,
+            <span>A Future Begins Here.</span>
+        </h1>
+
+        <p>
+            AJITH ACADEMY creates an inspiring learning
+            environment where imagination, knowledge,
+            creativity and confidence grow together.
+        </p>
+
+        <div class="about-cards">
+            <div>🎓<h3>Quality Education</h3></div>
+            <div>🌱<h3>Holistic Growth</h3></div>
+            <div>🚀<h3>Future Ready</h3></div>
+        </div>
+    </div>
+
+    <div class="about-visual">
+        <div class="floating-orb orb-one"></div>
+        <div class="floating-orb orb-two"></div>
+        <div class="about-building">
+            🏫
+        </div>
+        <h2>LEARN • GROW • ACHIEVE</h2>
+    </div>
+
+
+</section>
+<!-- ADMISSIONS SECTION -->
+<section id="admissions" class="admissions-3d">
+
+    <div class="admissions-content">
+        <span class="admissions-tag">JOIN OUR COMMUNITY</span>
+
+        <h1>
+            Start Your
+            <span>Bright Future</span>
+            With AJITH ACADEMY
+        </h1>
+
+        <p>
+            Every great journey begins with one step.
+            Begin your learning journey with us today.
+        </p>
+
+        <button class="admission-btn">
+            Explore Admissions →
+        </button>
+
+        <div class="admission-cards">
+            <div>📝 <h3>Easy Application</h3></div>
+            <div>🎓 <h3>Quality Learning</h3></div>
+            <div>🚀 <h3>Bright Future</h3></div>
+        </div>
+    </div>
+
+</section>
+<!-- END ADMISSIONS -->
+<!-- FACILITIES LANDING PAGE -->
+<section id="facilities" class="facilities-3d">
+
+  <div class="facilities-content">
+    <span>EXPLORE OUR FACILITIES</span>
+
+    <h1>
+      World Class
+      <strong>Learning Facilities</strong>
+    </h1>
+
+    <p>
+      Discover modern classrooms, advanced laboratories
+      and inspiring spaces designed for every student.
+    </p>
+
+    <div class="facility-cards">
+
+      <div>
+        <h2>📚</h2>
+        <h3>Smart Classrooms</h3>
+        <p>Interactive digital learning experience.</p>
+      </div>
+
+      <div>
+        <h2>🔬</h2>
+        <h3>Science Labs</h3>
+        <p>Practical learning with modern equipment.</p>
+      </div>
+
+      <div>
+        <h2>💻</h2>
+        <h3>Computer Labs</h3>
+        <p>Technology-driven education for everyone.</p>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- END FACILITIES -->
+<!-- 5. CAMPUS LIFE SECTION -->
+<section id="campus-life" class="campus-life">
+    <div class="section-heading">
+        <h2>Campus Life</h2>
+        <p>Discover, Learn, Play and Grow Together</p>
+    </div>
+
+    <div class="campus-hero">
+        <div class="campus-content">
+            <h3>A World of Learning Beyond Classrooms</h3>
+            <p>Experience exciting activities, sports, creativity and friendship at AJITH ACADEMY SMART SCHOOL.</p>
+        </div>
+        <div class="campus-visual">
+            <canvas id="campus3d"></canvas>
+        </div>
+    </div>
+
+    <div class="campus-grid">
+        <div class="campus-card">
+            <h3>Sports & Games</h3>
+            <p>Develop teamwork, fitness and leadership.</p>
+        </div>
+        <div class="campus-card">
+            <h3>Arts & Culture</h3>
+            <p>Explore creativity, music, dance and talents.</p>
+        </div>
+        <div class="campus-card">
+            <h3>Student Activities</h3>
+            <p>Build confidence through events and activities.</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- 6. ACADEMICS SECTION -->
+<section id="academics" class="academics">
+    <div class="section-heading">
+        <h2>Academic Excellence</h2>
+        <p>Building Knowledge, Skills and Bright Futures</p>
+    </div>
+
+    <div class="academic-hero">
+        <h3>Learn Today, Lead Tomorrow</h3>
+        <p>Our academic approach combines quality education, practical learning and modern teaching methods to prepare students for tomorrow.</p>
+    </div>
+
+    <div class="academic-grid">
+        <div class="academic-card">
+            <h3>Primary Education</h3>
+            <p>Strong foundations through interactive learning.</p>
+        </div>
+        <div class="academic-card">
+            <h3>Middle School</h3>
+            <p>Developing knowledge, curiosity and critical thinking.</p>
+        </div>
+        <div class="academic-card">
+            <h3>Secondary Education</h3>
+            <p>Preparing students for academic and personal success.</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- 7. CONTACT US SECTION -->
+<section id="contact" class="contact">
+    <div class="section-heading">
+        <h2>Contact Us</h2>
+        <p>We Are Here to Help You</p>
+    </div>
+
+    <div class="contact-container">
+        <div class="contact-info">
+            <h3>AJITH ACADEMY SMART SCHOOL</h3>
+            <p>Give your child the opportunity to learn, grow and succeed.</p>
+            <p><strong>Address:</strong> School Address</p>
+            <p><strong>Phone:</strong> Your Contact Number</p>
+            <p><strong>Email:</strong> Your School Email</p>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <input type="tel" placeholder="Phone Number" required>
+            <textarea placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+</section>
+<div class="campus-visual">
+    <canvas id="campus3d"></canvas>
+</div>
+<script src="static/js/script.js" defer></script>
+</body>
+</html>
