@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AJITH ACADEMY — 3D Animated Cartoon School</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="loader-screen" aria-live="polite">
+    <div class="loader-card">
+      <div class="loader-planets">
+        <span class="planet p1"></span>
+        <span class="planet p2"></span>
+        <span class="planet p3"></span>
+      </div>
+      <h2>AJITH ACADEMY</h2>
+      <p>Building your 3D animated campus...</p>
+      <div class="loader-bar"><div id="loader-progress"></div></div>
+    </div>
+  </div>
+
+  <canvas id="academy-canvas" aria-label="AJITH ACADEMY 3D Interactive World"></canvas>
+
+  <header class="top-nav">
+    <a href="#scene-1" class="brand" data-scene="0">
+      <span class="brand-badge">AA</span>
+      <span class="brand-text">
+        <strong>AJITH ACADEMY</strong>
+        <small>3D Cartoon School</small>
+      </span>
+    </a>
+
+    <nav class="nav-links" id="nav-links" aria-label="Campus Scenes">
+      <a href="#scene-1" data-scene="0" class="active">Campus</a>
+      <a href="#scene-2" data-scene="1">Classroom</a>
+      <a href="#scene-3" data-scene="2">Science Lab</a>
+      <a href="#scene-4" data-scene="3">Computer Lab</a>
+      <a href="#scene-5" data-scene="4">Library</a>
+      <a href="#scene-6" data-scene="5">Sports</a>
+      <a href="#scene-7" data-scene="6" class="nav-cta">Admissions</a>
+    </nav>
+
+    <div class="nav-controls">
+      <button id="sound-toggle" class="icon-btn" type="button" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">
+        <span id="sound-icon">🔇</span>
+      </button>
+      <button id="orbit-toggle" class="icon-btn active" type="button" title="Toggle Gentle Camera Motion" aria-label="Toggle Gentle Camera Motion">
+        <span>🎥</span>
+      </button>
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" title="Toggle Menu" aria-label="Toggle Menu">
+        <span>☰</span>
+      </button>
+    </div>
+  </header>
+
+  <aside class="scene-rail" aria-label="Scene Progress">
+    <button class="rail-dot active" data-scene="0" title="1. School Campus" type="button"></button>
+    <button class="rail-dot" data-scene="1" title="2. Smart Classroom" type="button"></button>
+    <button class="rail-dot" data-scene="2" title="3. Science Lab" type="button"></button>
+    <button class="rail-dot" data-scene="3" title="4. Computer Lab" type="button"></button>
+    <button class="rail-dot" data-scene="4" title="5. 3D Library" type="button"></button>
+    <button class="rail-dot" data-scene="5" title="6. Sports Playground" type="button"></button>
+    <button class="rail-dot" data-scene="6" title="7. Admissions Plaza" type="button"></button>
+  </aside>
+
+  <div class="interaction-hint" id="interaction-hint">
+    Scroll to tour 7 scenes • Drag gently to peek around • Click characters or planets!
+  </div>
+
+  <main id="scroll-container">
+    <!-- Scene 1: School Building -->
+    <section id="scene-1" class="story-section align-left" data-scene="0">
+      <article class="story-card theme-pink">
+        <span class="scene-pill">Scene 01 • Main Campus</span>
+        <h1>Welcome to <span>AJITH ACADEMY</span></h1>
+        <p>
+          Step inside a joyful, vibrant 3D cartoon world where curiosity, creativity, and
+          friendship shine from the iconic clock tower to every sunny classroom.
+        </p>
+        <div class="feature-chips">
+          <span>🏫 Colourful Campus</span>
+          <span>🚌 Safe Transport</span>
+          <span>🌟 Holistic Learning</span>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-primary next-scene-btn" data-target="1">Enter Classroom →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Scene 2: Classroom -->
+    <section id="scene-2" class="story-section align-right" data-scene="1">
+      <article class="story-card theme-turquoise">
+        <span class="scene-pill">Scene 02 • Smart Classroom</span>
+        <h2>Interactive <span>3D Classroom</span></h2>
+        <p>
+          Painted in playful pink, orange, turquoise, and purple, our smart classroom brings
+          lessons to life with floating cosmic planets, glowing smart boards, laptops, and
+          engaged students learning together.
+        </p>
+        <div class="feature-chips">
+          <span>👩‍🏫 Expert Lecturer</span>
+          <span>🎒 16 Active Students</span>
+          <span>🪐 Floating Planets</span>
+          <span>💻 Student Laptops</span>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-primary next-scene-btn" data-target="2">Visit Science Lab →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Scene 3: Science Lab -->
+    <section id="scene-3" class="story-section align-left" data-scene="2">
+      <article class="story-card theme-purple">
+        <span class="scene-pill">Scene 03 • Discovery Hub</span>
+        <h2>Hands-On <span>Science Laboratory</span></h2>
+        <p>
+          Young explorers investigate bubbling colourful flasks, examine specimens through
+          microscopes, and study a spinning 3D DNA helix under safe, guided mentorship.
+        </p>
+        <div class="feature-chips">
+          <span>🧪 Bubbling Experiments</span>
+          <span>🔬 Microscopes</span>
+          <span>🧬 3D DNA Model</span>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-primary next-scene-btn" data-target="3">Visit Computer Lab →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Scene 4: Computer Lab -->
+    <section id="scene-4" class="story-section align-right" data-scene="3">
+      <article class="story-card theme-orange">
+        <span class="scene-pill">Scene 04 • Future Tech</span>
+        <h2>Creative <span>Computer Laboratory</span></h2>
+        <p>
+          From coding colourful games to animating 3D worlds and robotics, students collaborate
+          on widescreen workstations alongside glowing holographic prototypes.
+        </p>
+        <div class="feature-chips">
+          <span>🖥️ Coding Studios</span>
+          <span>🤖 Robotics & AI</span>
+          <span>🎮 3D Game Design</span>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-primary next-scene-btn" data-target="4">Explore Library →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Scene 5: Library -->
+    <section id="scene-5" class="story-section align-left" data-scene="4">
+      <article class="story-card theme-turquoise">
+        <span class="scene-pill">Scene 05 • Wonder Reading Hall</span>
+        <h2>Cozy <span>3D Story Library</span></h2>
+        <p>
+          Towering shelves of rainbow books, warm study lamps, and floating wisdom orbs create
+          a peaceful wonderland for imagination, reading, and quiet discovery.
+        </p>
+        <div class="feature-chips">
+          <span>📚 10,000+ Stories</span>
+          <span>🛋️ Cozy Reading Nooks</span>
+          <span>✨ Quiet Study</span>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-primary next-scene-btn" data-target="5">Head to Playground →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Scene 6: Sports Playground -->
+    <section id="scene-6" class="story-section align-right" data-scene="5">
+      <article class="story-card theme-pink">
+        <span class="scene-pill">Scene 06 • Active Arena</span>
+        <h2>Champions <span>Sports Playground</span></h2>
+        <p>
+          Sunlight, teamwork, and joyful energy fill our multi-sport arena featuring a soccer
+          pitch, basketball court, running track, and colourful playground adventures.
+        </p>
+        <div class="feature-chips">
+          <span>⚽ Soccer Field</span>
+          <span>🏀 Basketball Court</span>
+          <span>🏃 Running Track</span>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-primary next-scene-btn" data-target="6">Admissions Plaza →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Scene 7: Admissions -->
+    <section id="scene-7" class="story-section align-center" data-scene="6">
+      <article class="story-card theme-admissions">
+        <span class="scene-pill">Scene 07 • Admissions Open</span>
+        <h2>Join <span>AJITH ACADEMY</span> Today</h2>
+        <p>
+          Give your child a joyful head start in academics, science, technology, arts, and
+          sports. Reserve a campus tour or submit an admissions inquiry below!
+        </p>
+
+        <form id="admissions-form" class="admissions-form">
+          <div class="form-row">
+            <label>
+              <span>Student Name</span>
+              <input type="text" id="student-name" required placeholder="e.g., Aarav Sharma" />
+            </label>
+            <label>
+              <span>Grade Applying</span>
+              <select id="student-grade" required>
+                <option value="">Select Grade</option>
+                <option value="Kindergarten">Kindergarten</option>
+                <option value="Grades 1 - 3">Grades 1 – 3</option>
+                <option value="Grades 4 - 6">Grades 4 – 6</option>
+                <option value="Grades 7 - 9">Grades 7 – 9</option>
+                <option value="Grades 10 - 12">Grades 10 – 12</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>
+              <span>Parent Email</span>
+              <input type="email" id="parent-email" required placeholder="parent@example.com" />
+            </label>
+            <label>
+              <span>Favorite Track</span>
+              <select id="student-track">
+                <option value="STEM & Robotics">STEM & Robotics</option>
+                <option value="Creative Arts & Media">Creative Arts & Media</option>
+                <option value="Sports & Athletics">Sports & Athletics</option>
+                <option value="All-Rounder Scholar">All-Rounder Scholar</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-celebrate">Submit Application 🎉</button>
+            <button type="button" id="replay-tour-btn" class="btn-secondary">Back to Campus ↑</button>
+          </div>
+        </form>
+
+        <div id="form-success" class="form-success hidden" role="status">
+          <h3>🎉 Welcome Aboard, <span id="welcome-student-name">Future Scholar</span>!</h3>
+          <p>
+            Your inquiry for <strong id="welcome-grade"></strong> has been registered. Our
+            AJITH ACADEMY admissions team will reach out shortly!
+          </p>
+          <button type="button" id="celebrate-again-btn" class="btn-primary">Launch Confetti 🎊</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+ <script type="module" src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
